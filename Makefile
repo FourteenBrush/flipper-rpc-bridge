@@ -1,11 +1,10 @@
-PROG = <program>
+PROG = fz-rpc
 
 ifeq ($(OS),Windows_NT)
 	PROG := $(addsuffix .exe,$(PROG))
 endif
 
 SRC = src
-TESTS = tests
 COLLECTIONS = -collection:src=$(SRC) -collection:lib=lib
 
 CC = odin
@@ -19,11 +18,6 @@ release: $(PROG)
 
 debug: CFLAGS += -debug -o:none
 debug: $(PROG)
-
-test: CFLAGS += -define:ODIN_TEST_LOG_LEVEL=warning -define:ODIN_TEST_FANCY=false -define:ODIN_TEST_SHORT_LOGS=true -debug -keep-executable
-test:
-	@mkdir -p $(BUILD_DIR)
-	$(CC) test $(TESTS) $(CFLAGS)
 
 $(PROG):
 	@mkdir -p $(BUILD_DIR)
@@ -39,4 +33,4 @@ check:
 clean:
 	-@rm -r $(BUILD_DIR)
 
-.PHONY: release debug clean run test check
+.PHONY: release debug clean run check
